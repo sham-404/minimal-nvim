@@ -1,0 +1,67 @@
+return {
+  "marko-cerovac/material.nvim",
+  lazy = false,
+  priority = 1000,
+
+  -- 1 Set variant FIRST (before palette creation)
+  init = function()
+    vim.g.material_style = "deep ocean"
+  end,
+
+  -- 2 Define your custom colors (layered on Deep Ocean)
+  opts = function()
+    local darker_bg = "#0b0b0c"
+
+    return {
+
+      custom_highlights = function(colors)
+        local darker_bg = "#0b0b0c"
+
+        return {
+          -- Cursor pop
+          iCursor = { bg = "#5F8787", fg = "#000000" },
+          Cursor = { bg = "#ffffff", fg = "#000000" },
+
+          -- Backgrounds
+          Normal = { bg = darker_bg },
+          NormalNC = { bg = darker_bg },
+
+          -- Floats
+          NormalFloat = { bg = "#0d0d0e" },
+          FloatBorder = { fg = "#2c2c2f", bg = "#0d0d0e" },
+
+          -- Completion menu
+          Pmenu = { bg = "#101011" },
+          PmenuSel = { bg = "#1c1c1f" },
+        }
+      end,
+    }
+  end,
+
+  -- 3️⃣ Apply theme
+  config = function(_, opts)
+    require("material").setup(opts)
+    vim.cmd.colorscheme("material")
+  end,
+}
+--
+-- return {
+--   {
+--     "folke/tokyonight.nvim",
+--     lazy = false,
+--     priority = 1000,
+--     opts = {
+--       style = "night",
+--       transparent = true,
+--       styles = {
+--         sidebars = "transparent",
+--         floats = "transparent",
+--       },
+--     },
+--     config = function(_, opts)
+--       require("tokyonight").setup(opts)
+--       vim.cmd.colorscheme("tokyonight")
+--     end,
+--   },
+-- }
+--
